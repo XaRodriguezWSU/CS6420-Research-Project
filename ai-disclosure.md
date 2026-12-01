@@ -1,1 +1,3 @@
 Discolose here if and how AI was used in this assignment.
+- Used AI to write a lot of the validation conditional statements to protect the program from edge cases
+- Used AI to generate some of the high level experiment code allowing for focus on core algorithm implementation
