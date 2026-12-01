@@ -7,6 +7,7 @@ using namespace std;
 
 int main()
 {
+    // 1. Configure environment
     GridWorld environment;
 
     environment.rows = 5;
@@ -21,10 +22,7 @@ int main()
         {3, 2}
     };
 
-    // --------------------------------------------------
-    // 2. Define the parameter values for our experiments
-    // --------------------------------------------------
-
+    // 2. Define the parameter values for experiments
     vector<double> learningRates = {0.1, 0.3, 0.5};
     vector<double> discountFactors = {0.7, 0.9, 0.99};
 
@@ -33,10 +31,7 @@ int main()
         ExplorationStrategy::DecayingEpsilon
     };
 
-    // --------------------------------------------------
     // 3. Set general training parameters
-    // --------------------------------------------------
-
     const int episodes = 5000;
     const int maxStepsPerEpisode = 100;
 
@@ -44,16 +39,9 @@ int main()
     const double minimumEpsilon = 0.01;
     const double epsilonDecay = 0.995;
 
-    // --------------------------------------------------
     // 4. Run experiments using different configurations
-    // --------------------------------------------------
-
     cout << "Q-Learning Grid Navigation Experiments\n";
-    cout << "========================================\n\n";
-
-    cout << "Environment: " << environment.rows
-         << " x " << environment.cols << '\n';
-
+    cout << "Environment: " << environment.rows << " x " << environment.cols << '\n';
     cout << "Training episodes: " << episodes << "\n\n";
 
     cout << left
