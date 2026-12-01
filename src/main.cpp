@@ -1,4 +1,5 @@
 #include "alg_q_learning.h"
+#include "alg_grid_world.h"
 #include <iostream>
 #include <vector>
 #include <iomanip>
@@ -8,19 +9,19 @@ using namespace std;
 int main()
 {
     // 1. Configure environment
-    GridWorld environment;
-
-    environment.rows = 5;
-    environment.cols = 5;
-
-    environment.start = {0, 0};
-    environment.goal = {4, 4};
-
-    environment.obstacles = {
+    std::vector<Position> obstacles = {
         {1, 1},
         {1, 2},
         {3, 2}
     };
+
+    GridWorld environment(
+        5,                  // rows
+        5,                  // cols
+        {0, 0},             // start
+        {4, 4},             // goal
+        obstacles
+    );
 
     // 2. Define the parameter values for experiments
     vector<double> learningRates = {0.1, 0.3, 0.5};
@@ -41,7 +42,7 @@ int main()
 
     // 4. Run experiments using different configurations
     cout << "Q-Learning Grid Navigation Experiments\n";
-    cout << "Environment: " << environment.rows << " x " << environment.cols << '\n';
+    cout << "Environment: " << environment.getRows() << " x " << environment.getCols() << '\n';
     cout << "Training episodes: " << episodes << "\n\n";
 
     cout << left
