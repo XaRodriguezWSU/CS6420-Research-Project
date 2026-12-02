@@ -88,12 +88,11 @@ int main(int argc, char* argv[])
     // 3. Configure the CSV output filename
     // The user can supply a filename when running the program.
     // Example: ./prog1 iteration2.csv
-        string outputPath =
-        (argc > 1) ? argv[1] : "iteration2.csv";
+    string outputPath = (argc > 1) ? argv[1] : "iteration2.csv";
 
     if (outputPath.find('/') == string::npos)
     {
-        outputPath = "data/" + outputPath;
+        outputPath = "../data/" + outputPath;
     }
 
     if (outputPath.size() < 4 ||
