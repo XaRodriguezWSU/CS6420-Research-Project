@@ -36,10 +36,6 @@ int main()
     const int episodes = 5000;
     const int maxStepsPerEpisode = 100;
 
-    const double initialEpsilon = 1.0;
-    const double minimumEpsilon = 0.01;
-    const double epsilonDecay = 0.995;
-
     // 4. Run experiments using different configurations
     cout << "Q-Learning Grid Navigation Experiments\n";
     cout << "Environment: " << environment.getRows() << " x " << environment.getCols() << '\n';
@@ -70,9 +66,17 @@ int main()
                 config.discountFactor = gamma;
                 config.explorationStrategy = strategy;
 
-                config.initialEpsilon = initialEpsilon;
-                config.minimumEpsilon = minimumEpsilon;
-                config.epsilonDecay = epsilonDecay;
+                if (strategy == ExplorationStrategy::ConstantEpsilon)
+                {
+                    config.initialEpsilon = 0.1;
+                }
+                else
+                {
+                    config.initialEpsilon = 1.0;
+                }
+
+                config.minimumEpsilon = 0.01;
+                config.epsilonDecay = 0.995;
 
                 config.episodes = episodes;
                 config.maxStepsPerEpisode = maxStepsPerEpisode;
