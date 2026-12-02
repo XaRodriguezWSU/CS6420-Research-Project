@@ -36,20 +36,25 @@ int main()
     const int episodes = 5000;
     const int maxStepsPerEpisode = 100;
 
+    vector<unsigned int> seeds = {
+        42, 123, 456, 789, 1000
+    };
+
     // 4. Run experiments using different configurations
     cout << "Q-Learning Grid Navigation Experiments\n";
     cout << "Environment: " << environment.getRows() << " x " << environment.getCols() << '\n';
     cout << "Training episodes: " << episodes << "\n\n";
 
     cout << left
-         << setw(18) << "Exploration"
-         << setw(12) << "Alpha"
-         << setw(12) << "Gamma"
-         << setw(18) << "Convergence"
-         << setw(15) << "Success Rate"
-         << setw(18) << "Avg Reward"
-         << setw(18) << "Avg Path Length"
-         << '\n';
+        << setw(18) << "Exploration"
+        << setw(12) << "Alpha"
+        << setw(12) << "Gamma"
+        << setw(18) << "Avg Convergence"
+        << setw(15) << "Success Rate"
+        << setw(18) << "Avg Reward"
+        << setw(18) << "Avg Path Length"
+        << setw(15) << "Converged"
+        << '\n';
 
     cout << string(111, '-') << '\n';
 
@@ -81,26 +86,57 @@ int main()
                 config.episodes = episodes;
                 config.maxStepsPerEpisode = maxStepsPerEpisode;
 
-                // Run the Q-Learning experiment
-                ExperimentResult result =
-                    runExperiment(environment, config);
+                double totalConvergence = 0.0;
+                double totalSuccessRate = 0.0;
+                double totalReward = 0.0;
+                double totalPathLength = 0.0;
 
-                // Print the results
+                int convergedRuns = 0;
+
+                for (unsigned int seed : seeds)
+                {
+                    ExperimentResult result =
+                        runExperiment(environment, config, seed);
+
+                    // Only average convergence episodes from successful runs.
+                    if (result.convergenceEpisode != -1)
+                    {
+                        totalConvergence += result.convergenceEpisode;
+                        convergedRuns++;
+                    }
+
+                    totalSuccessRate += result.successRate;
+                    totalReward += result.averageReward;
+                    totalPathLength += result.averagePathLength;
+                }
+
+                // Calculate averages across all runs.
+                double averageConvergence =
+                    (convergedRuns > 0)
+                    ? totalConvergence / convergedRuns
+                    : -1.0;
+
+                double averageSuccessRate = totalSuccessRate / seeds.size();
+                double averageReward = totalReward / seeds.size();
+                double averagePathLength = totalPathLength / seeds.size();
+
+                // Print the averaged results.
                 string strategyName =
                     (strategy == ExplorationStrategy::ConstantEpsilon)
                     ? "Constant"
                     : "Decaying";
 
                 cout << left
-                     << setw(18) << strategyName
-                     << setw(12) << alpha
-                     << setw(12) << gamma
-                     << setw(18) << result.convergenceEpisode
-                     << setw(15) << fixed << setprecision(2)
-                     << result.successRate
-                     << setw(18) << result.averageReward
-                     << setw(18) << result.averagePathLength
-                     << '\n';
+                    << setw(18) << strategyName
+                    << setw(12) << alpha
+                    << setw(12) << gamma
+                    << setw(18) << averageConvergence
+                    << setw(15) << fixed << setprecision(2)
+                    << averageSuccessRate
+                    << setw(18) << averageReward
+                    << setw(18) << averagePathLength
+                    << setw(15) << (to_string(convergedRuns) + "/5")
+                    << '\n';
             }
         }
     }

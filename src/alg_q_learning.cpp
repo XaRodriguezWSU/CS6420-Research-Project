@@ -381,12 +381,10 @@ std::vector<double> QLearningAgent::train(
             // Require multiple consecutive successful evaluations.
             if (consecutiveSuccessfulWindows >= config.convergenceWindows)
             {
-                if (convergenceEpisode != nullptr)
+                if (convergenceEpisode != nullptr && *convergenceEpisode == -1)
                 {
                     *convergenceEpisode = episode;
                 }
-
-                break;
             }
         }
     }
